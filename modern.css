@@ -1,0 +1,437 @@
+/* ============================================================
+   RATEL SPORT — современная тема (загружается последней)
+   Шапка, меню, подвал + лёгкая полировка контента
+   ============================================================ */
+
+:root {
+  --rs-red: #d2253a;
+  --rs-red-dark: #a51c2e;
+  --rs-red-soft: #fdeef0;
+  --rs-dark: #12161d;
+  --rs-dark-2: #1a212b;
+  --rs-ink: #1c2330;
+  --rs-gray: #5c6675;
+  --rs-muted: #8b95a5;
+  --rs-light: #f4f6f9;
+  --rs-white: #ffffff;
+  --rs-border: #e4e8ef;
+  --rs-radius: 14px;
+  --rs-shadow: 0 12px 34px rgba(15, 23, 42, 0.10);
+  --rs-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --rs-header-h: 68px;
+  --rs-font: 'Mulish', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --rs-font-display: 'Russo One', 'Mulish', 'Arial Black', sans-serif;
+}
+
+/* ---------- База ---------- */
+html { scroll-behavior: smooth; }
+body.rs-page {
+  margin: 0;
+  font-family: var(--rs-font);
+  color: var(--rs-ink);
+  background: var(--rs-white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.rs-container { width: 100%; max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+img, video { max-width: 100%; height: auto; }
+[id] { scroll-margin-top: 130px; }
+::selection { background: var(--rs-red); color: #fff; }
+:focus-visible { outline: 3px solid rgba(210, 37, 58, 0.5); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ============================================================
+   ШАПКА
+   ============================================================ */
+.rs-header-root {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--rs-white);
+}
+.rs-header { position: relative; }
+.rs-header-root .ast-main-header-wrap { display: block; }
+.rs-header-root .header_fixed {
+  position: relative;
+  top: auto;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.14);
+}
+
+/* --- верхняя тёмная полоса --- */
+.rs-topbar {
+  background: var(--rs-dark);
+  color: #c6cedb;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.rs-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.rs-topbar-contacts { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.rs-topbar-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.rs-topbar-phone svg { color: var(--rs-red); flex: 0 0 auto; }
+.rs-topbar-phone:hover { color: #ff9aa6; }
+.rs-topbar-mail { color: #c6cedb; text-decoration: none; font-weight: 500; }
+.rs-topbar-mail:hover { color: #fff; text-decoration: underline; }
+.rs-topbar-right { display: flex; align-items: center; gap: 18px; }
+.rs-topbar-note { color: var(--rs-muted); }
+
+/* --- sociale icons (общий стиль для шапки и подвала) --- */
+.rs-social, .rs-footer-social { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rs-social a, .rs-footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--color, #dfe5ee);
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease;
+}
+.rs-social a:hover, .rs-footer-social a:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.rs-social svg, .rs-footer-social svg { width: 15px; height: 15px; fill: currentColor; }
+.rs-social span, .rs-footer-social span { display: inline-flex; line-height: 0; }
+
+/* --- основная полоса --- */
+.rs-mainbar { background: var(--rs-white); border-bottom: 1px solid var(--rs-border); }
+.rs-mainbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: var(--rs-header-h);
+}
+.rs-logo { flex: 0 0 auto; display: inline-flex; text-decoration: none; }
+.rs-logo img { height: 44px; width: auto; display: block; }
+
+/* --- десктопное меню --- */
+.rs-nav { flex: 1 1 auto; min-width: 0; }
+.rs-menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+.rs-item { position: relative; }
+.rs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  color: #252d3a;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.rs-link:hover { background: var(--rs-light); color: var(--rs-red-dark); }
+.rs-link-active, .rs-item.rs-active > .rs-link { color: var(--rs-red); }
+.rs-subtoggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rs-gray);
+  cursor: pointer;
+}
+.rs-subtoggle:hover { background: var(--rs-light); }
+.rs-subtoggle svg { transition: transform 0.2s ease; }
+.rs-item.rs-open > .rs-subtoggle svg { transform: rotate(180deg); }
+
+/* --- выпадающие меню (десктоп) --- */
+@media (min-width: 1025px) {
+  .rs-submenu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 290px;
+    background: var(--rs-white);
+    border: 1px solid var(--rs-border);
+    border-radius: var(--rs-radius);
+    box-shadow: var(--rs-shadow);
+    padding: 8px;
+    list-style: none;
+    margin: 0;
+    z-index: 60;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  }
+  .rs-submenu::before { content: ''; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+  .rs-item.rs-has-sub:hover > .rs-submenu,
+  .rs-item.rs-has-sub:focus-within > .rs-submenu,
+  .rs-item.rs-open > .rs-submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .rs-submenu .rs-item { position: relative; }
+  .rs-submenu .rs-link {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 9px 12px;
+    white-space: normal;
+    color: #2a3240;
+  }
+  .rs-submenu .rs-link:hover { background: var(--rs-red-soft); color: var(--rs-red-dark); }
+  /* третий уровень — во флэшт вбок */
+  .rs-submenu .rs-submenu { top: -9px; left: calc(100% + 8px); }
+  .rs-submenu .rs-submenu::before { top: 0; left: -10px; right: auto; bottom: 0; width: 10px; height: auto; }
+  .rs-submenu .rs-item.rs-has-sub > .rs-link::after {
+    content: '›';
+    color: var(--rs-muted);
+    font-size: 16px;
+    line-height: 1;
+  }
+}
+
+/* --- правая часть: CTA + бургер --- */
+.rs-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; }
+.rs-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e5384c 0%, var(--rs-red-dark) 100%);
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  padding: 12px 22px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(210, 37, 58, 0.32);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rs-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(210, 37, 58, 0.42); filter: saturate(1.05); }
+.rs-cta:active { transform: translateY(0); }
+.rs-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--rs-border);
+  border-radius: 12px;
+  background: var(--rs-white);
+  cursor: pointer;
+}
+.rs-burger span { display: block; height: 2px; border-radius: 2px; background: var(--rs-ink); transition: 0.2s; }
+
+/* --- мобильная панель --- */
+.rs-mobile-root { display: none; }
+.rs-mobile-bar { display: none; }
+@media (max-width: 1024px) {
+  .rs-topbar-note { display: none; }
+  .rs-topbar-inner { justify-content: center; }
+  .rs-nav, .rs-actions .rs-cta { display: none; }
+  .rs-burger { display: inline-flex; }
+  .rs-mobile-root { display: block; }
+  .rs-mobile-root .ast-main-header-wrap { display: none; }
+
+  .rs-mobile-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: var(--rs-white);
+    transform: translateX(102%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+    padding: 18px 18px 40px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rs-mobile-panel.open { transform: translateX(0); }
+  .rs-mobile-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .rs-mobile-title { font-family: var(--rs-font-display); font-size: 18px; color: var(--rs-ink); }
+  .rs-mobile-close {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--rs-border);
+    border-radius: 12px;
+    background: var(--rs-white);
+    font-size: 26px;
+    line-height: 1;
+    color: var(--rs-gray);
+    cursor: pointer;
+  }
+  .rs-nav-mobile { display: block; }
+  .rs-menu-mobile { flex-direction: column; align-items: stretch; gap: 0; }
+  .rs-menu-mobile .rs-item { border-bottom: 1px solid var(--rs-border); }
+  .rs-menu-mobile .rs-link {
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 6px;
+    font-size: 16px;
+    border-radius: 0;
+    white-space: normal;
+  }
+  .rs-menu-mobile .rs-subtoggle { display: inline-flex; }
+  .rs-menu-mobile .rs-submenu {
+    display: none;
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: 0;
+    min-width: 0;
+    padding: 0 0 8px 10px;
+    background: transparent;
+  }
+  .rs-menu-mobile .rs-item.rs-open > .rs-submenu { display: block; }
+  .rs-menu-mobile .rs-submenu .rs-link { font-size: 14.5px; padding: 10px 6px; }
+  .rs-menu-mobile .rs-submenu .rs-submenu { top: auto; left: auto; padding-left: 12px; }
+  .rs-mobile-contacts {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rs-border);
+  }
+  .rs-mobile-phone { font-size: 19px; font-weight: 800; color: var(--rs-ink); text-decoration: none; }
+  .rs-mobile-mail { font-size: 15px; color: var(--rs-gray); text-decoration: none; }
+  .rs-cta-mobile { margin-top: 6px; }
+}
+@media (max-width: 560px) {
+  .rs-topbar-contacts { gap: 12px; font-size: 12.5px; }
+  .rs-topbar-mail { display: none; }
+  .rs-logo img { height: 36px; }
+}
+
+/* ============================================================
+   ПОДВАЛ
+   ============================================================ */
+.rs-footer {
+  background: var(--rs-dark);
+  color: #aab4c2;
+  font-size: 14.5px;
+}
+.rs-footer a { color: #c6cedb; text-decoration: none; transition: color 0.15s ease; }
+.rs-footer a:hover { color: #fff; }
+.rs-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-top: 54px;
+  padding-bottom: 42px;
+}
+.rs-footer-title {
+  margin: 0 0 16px;
+  font-family: var(--rs-font);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.rs-footer-about .rs-footer-html img { max-width: 190px; height: auto; border-radius: 8px; }
+.rs-footer-about .rs-footer-html p { margin: 10px 0; line-height: 1.55; }
+.rs-footer-about .rs-footer-html .footer__right-description { color: #dfe5ee; font-weight: 600; }
+.rs-footer-about .rs-footer-html iframe.ya-rating { border: 0; border-radius: 10px; }
+.rs-footer-contacts { display: grid; gap: 10px; line-height: 1.5; }
+.rs-footer-contacts .footer__right-phone a { font-size: 18px; font-weight: 800; color: #fff; }
+.rs-footer-contacts .footer__right-phone a:hover { color: #ff9aa6; }
+.rs-footer-contacts address { font-style: normal; }
+.rs-footer-contacts .footer__right-email { font-weight: 600; }
+.rs-footer-social { margin-top: 16px; }
+.rs-footer-menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rs-footer-map .map_container_lazy { border-radius: 12px; overflow: hidden; min-height: 180px; background: var(--rs-dark-2); }
+.rs-footer-below { border-top: 1px solid #252d3a; padding: 20px 0 28px; }
+.rs-footer-below-inner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 30px; }
+.rs-footer-copy { color: #8b95a5; }
+.rs-footer-copy p { margin: 0; }
+.rs-footer-legal a { color: #8b95a5; text-decoration: underline; text-underline-offset: 3px; }
+.rs-footer-legal a:hover { color: #fff; }
+.rs-footer-disclaimer { flex: 1 1 100%; color: #6c7686; font-size: 12.5px; line-height: 1.55; }
+@media (max-width: 1024px) {
+  .rs-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 640px) {
+  .rs-footer-grid { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; }
+}
+
+/* ============================================================
+   ЛЁГКАЯ ПОЛИРОВКА КОНТЕНТА (без изменения структуры)
+   ============================================================ */
+.rs-main { position: relative; }
+.elementor-button { transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease; }
+.elementor-button:hover { transform: translateY(-1px); }
+.swiper-button-next, .swiper-button-prev { color: var(--rs-red); }
+.elementor-slide-counter { color: var(--rs-gray); }
+.rs-form-fallback {
+  display: block;
+  margin-top: 14px;
+  padding: 13px 16px;
+  border: 1px solid #f0c2c9;
+  border-radius: 12px;
+  background: var(--rs-red-soft);
+  color: #7c2230;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.rs-form-fallback a { color: var(--rs-red-dark); font-weight: 700; }
+
+/* Skip-link (доступность) */
+.skip-link.screen-reader-text {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 3000;
+}
+.skip-link.screen-reader-text:focus {
+  left: 12px;
+  top: 12px;
+  width: auto;
+  height: auto;
+  padding: 12px 20px;
+  background: var(--rs-dark);
+  color: #fff;
+  border-radius: 10px;
+  clip: auto;
+  clip-path: none;
+}
