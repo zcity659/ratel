@@ -1,0 +1,1118 @@
+/**
+Theme Name: Astra Child
+Author: Brainstorm Force
+Author URI: http://wpastra.com/about/
+Description: Astra is the fastest, fully customizable & beautiful theme suitable for blogs, personal portfolios and business websites. It is very lightweight (less than 50KB on frontend) and offers unparalleled speed. Built with SEO in mind, Astra comes with schema.org code integrated so search engines will love your site. Astra offers plenty of sidebar options and widget areas giving you a full control for customizations. Furthermore, we have included special features and templates so feel free to choose any of your favorite page builder plugin to create pages flexibly. Some of the other features: # WooCommerce Ready # Responsive # Compatible with major plugins # Translation Ready # Extendible with premium addons # Regularly updated # Designed, Developed, Maintained & Supported by Brainstorm Force. Looking for a perfect base theme? Look no further. Astra is fast, fully customizable and beautiful theme!
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: astra-child
+Template: astra
+*/
+
+#modal_form .wpcf7 form .wpcf7-response-output,#modal_form2 .wpcf7 form .wpcf7-response-output,#modal_form3 .wpcf7 form .wpcf7-response-output,#modal_form4 .wpcf7 form .wpcf7-response-output {
+    margin: 0 0.5em 1em !important;
+}
+@media (min-width: 1024px) {
+.site-header-primary-section-right.site-header-section.ast-flex.ast-grid-right-section {
+    flex-direction: column;
+    min-width: 195px;
+    gap: 5px;
+}
+
+@media only screen and (max-width: 1023px) {
+  /* Переводим шапку Astra в мобильный режим */
+  .ast-header-break-point .main-header-bar {
+    display: block;
+  }
+  
+  /* Скрываем десктопное меню */
+  .ast-desktop-header {
+    display: none !important;
+  }
+  
+  /* Показываем мобильную шапку */
+  .ast-mobile-header-wrap,
+  #ast-mobile-header {
+    display: flex !important;
+  }
+}
+#ast-desktop-header .ast-builder-grid-row.ast-grid-center-col-layout {
+    grid-template-columns: auto 1fr auto;
+}
+}
+.site-header-primary-section-right.site-header-section .ast-builder-layout-element.ast-flex.site-header-focus-item[data-section="section-hb-social-icons-1"] {
+    padding: 0;
+}
+
+/* Выравниваем логотип и иконку по одной линии (низу) */
+.site-branding, .ast-logo-container {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-end !important; /* Опускает иконку к нижней линии текста */
+    flex-wrap: nowrap !important;
+}
+
+/* Сама обертка иконки */
+.logo-info-wrapper {
+    position: relative;
+    display: inline-flex !important;
+    margin-left: -25px; /* Твой отступ */
+    margin-bottom: 3px;  /* Подними или опусти здесь, чтобы попасть в линию с надписью СПОРТ */
+    cursor: pointer;
+    z-index: 9999;
+    line-height: 1; /* Убираем лишние высоты строк */
+}
+
+.info-icon-svg {
+    width: 18px;
+    height: 18px;
+    color: #00457c;
+    display: block;
+    pointer-events: none;
+}
+
+/* Тултип (общие стили) */
+.info-tooltip {
+    visibility: hidden;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #00457c;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.3;
+    width: 220px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Треугольник */
+.info-tooltip::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent transparent #00457c transparent;
+}
+
+/* Состояния показа */
+@media (min-width: 922px) {
+    .logo-info-wrapper:hover .info-tooltip {
+        visibility: visible;
+        opacity: 1;
+    }
+}
+.logo-info-wrapper.is-active .info-tooltip {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 921px) {
+    .logo-info-wrapper {
+        margin-left: -22px; /* Немного уменьшил, так как лого обычно меньше на мобиле */
+        margin-bottom: 2px;
+    }
+
+    .info-tooltip {
+        left: -15px; /* Твоя правка */
+        transform: translateX(0);
+        text-align: left;
+		width: 195px;
+    }
+    
+    .info-tooltip::after {
+        left: 20px; /* Сдвигаем стрелочку под иконку */
+        margin-left: 0;
+    }
+}
+@media (max-width: 380px) {
+	.logo-info-wrapper {
+        margin-left: -17px;
+    }
+}
+
+/* Принудительно делаем фон видимым сразу */
+.elementor-element-fd3e5c5 .elementor-motion-effects-container {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.elementor-element-fd3e5c5 .elementor-motion-effects-layer {
+    opacity: 1 !important;
+}
+
+.header-contacts a {
+    /*font-size: 21px;
+    line-height: 18px;*/
+	font-size: 17px;
+    line-height: 1.2;
+    color: #000000;
+}
+.header-social-inner-wrap.element-social-inner-wrap {
+    margin-bottom: 5px;
+}
+.header_fixed .ast-header-social-1-wrap.ast-header-social-wrap {
+    display: none;
+}
+.ast-header-breadcrumb {
+    border: 0;
+}
+.ast-logo-title-inline .ast-site-identity {
+    padding: 0.2em 0;
+}
+.header_fixed {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  background: rgb(0 0 0 / 45%);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 100;
+  /*border: 1px solid rgba(255, 255, 255, 0.18);*/
+}
+.ast-primary-header-bar {
+   background-color: #fff;
+}
+.header_fixed .ast-primary-header .ast-builder-grid-row {
+    border-top: 0!important;
+}
+.fixed_on .main-header-bar-navigation.toggle-on {
+    position: fixed;
+    top: 68px;
+}
+h1.entry-title {
+    font-size: 40px;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.4em;
+}
+.sub-header .elementor-heading-title span {
+    color: var(--ast-global-color-0);
+}
+.my-font .elementor-heading-title {
+    font-family: 'Russo One', sans-serif;
+}
+.elementor-element.icon-btn .elementor-button {
+    fill: #093567 !important
+}
+.form-main .wpcf7-not-valid-tip {
+    color: var(--ast-global-color-5);
+    margin-top: -20px;
+    margin-bottom: 20px;
+}
+#order-form .wpcf7 form.sent .wpcf7-response-output {
+    border-color: #fff;
+	color:#fff!important;
+}
+#order-form .wpcf7 form.invalid .wpcf7-response-output, #order-form .wpcf7 form.unaccepted .wpcf7-response-output, #order-form .wpcf7 form.payment-required .wpcf7-response-output {
+    border-color: #00d5ff;
+    color: #fff;
+}
+#order-form .wpcf7-spinner {
+    display: initial;
+    margin: 0;
+}
+#order-form .wpcf7-acceptance label {
+    display: flex;
+}
+#order-form .wpcf7-acceptance .wpcf7-list-item,#modal .wpcf7-acceptance .wpcf7-list-item{
+	margin: 0;
+}
+#order-form .wpcf7-not-valid-tip {
+    text-shadow: 1px 1px #e6e7e966;
+}
+#order-form .wpcf7 input[type=checkbox], #order-form .wpcf7 input[type=radio] {;
+    height: 1em;
+    margin: 0px 4px 0 0;
+    width: 1em;
+    min-width: 1em;
+}
+.form-bottom-row {
+    display: flex;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    -webkit-justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+	margin-bottom: 15px;
+}
+.form-bottom-row label {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+.polycy-text {
+	text-align: left; 
+	color: #fff; 
+	font-size: 14px;
+	font-weight: 300; 
+	line-height: 1;
+}
+.polycy-text a {
+    text-decoration: underline !important;
+    color: #fff;
+}
+.polycy-text.black {
+	color: #000; 
+}
+.polycy-text.black  a {
+    color: #000;
+}
+.privacy-text{
+	font-size: 13px;
+	font-weight: 300;
+	line-height: 1.3;
+	text-align:center;
+	color: #000;
+}
+.privacy-text a{
+	text-decoration: underline;
+}
+.form_btn input.wpcf7-submit {
+    width: 100%;
+}
+.form_header_title {
+    font-size: 23px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 15px;
+}
+.form_header_desc {
+    text-align: center;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 20px;
+}
+#modal .form_header_title {
+    color: #000;
+	text-align: center;
+}
+#order-form{max-width:590px}
+.form_imput label {
+    color: #fff;
+    display: block;
+    padding-left: 30px;
+    margin-bottom: 2px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 1.35;
+}
+.form_imput input {
+    height: 50px;
+    padding: 0 18px;
+    -webkit-appearance: none;
+    color: #000000;
+    background-color: #f0f0f0;
+    border: 0;
+    border-radius: 0;
+    box-sizing: border-box;
+    line-height: 1.33;
+    margin-bottom: 20px;
+    outline: none;
+}
+.form_imput input:focus,.form_imput textarea:focus {
+    outline: none;
+    box-shadow: 0 10px 40px 0 rgba(37, 22, 14, 0.2), 0 0 0 3px #FFD413;
+}
+.input-text.error,.form_imput input.wpcf7-not-valid,.form_imput textarea.wpcf7-not-valid {
+    box-shadow: 0 10px 40px 0 rgba(37, 22, 14, 0.2), 0 0 0 3px #f37979;
+    background: #fde7e7;
+}
+.form_imput textarea {
+    -webkit-appearance: none;
+    background-color: #f0f0f0;
+    border: 0;
+    border-radius: 0;
+    box-sizing: border-box;
+    line-height: 1.33;
+    margin-bottom: 20px;
+    outline: none;
+}
+.form_btn input.wpcf7-submit {
+    width: 100%;
+    display: -webkit-inline-flex;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    vertical-align: top;
+    position: relative;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    background-color: var(--ast-global-color-1);
+    color: #ffffff;
+    border-radius: 6px;
+    -webkit-tap-highlight-color: transparent;
+    height: 50px;
+    padding: 10px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.form_btn input.wpcf7-submit:hover {
+    background-color: var(--ast-global-color-2);
+}
+.wpcf7 form>div, .wpcf7 form>p {
+    margin-bottom: 0; 
+}
+.form_btn {
+    position: relative;
+}
+.form_btn .wpcf7-spinner {
+    position: absolute;
+    top: 12px;
+    right: -10px;
+}
+.form-main .wpcf7 form .wpcf7-response-output {
+    padding: 0.2em .7em;
+    color: #fff!important;
+    font-size: 14px;
+    line-height: 1.5;
+}
+#contacts .wpcf7-acceptance label, #wpcf7-f308-p5-o1 .wpcf7-acceptance label {
+    display: flex;
+}
+#contacts input[type="checkbox"], #wpcf7-f308-p5-o1 input[type="checkbox"] {
+    height: 20px;
+    width: 20px;
+    max-width: 20px;
+    margin-top: 4px;
+}
+
+#contacts .form_btn, #wpcf7-f308-p5-o1 .form_btn {
+    position: relative;
+}
+#contacts .wpcf7-spinner, #wpcf7-f308-p5-o1 .wpcf7-spinner {
+    position: absolute;
+}
+#contacts .wpcf7-list-item, #wpcf7-f308-p5-o1 .wpcf7-list-item {
+    margin: 0;
+}
+#contacts-info p {
+    margin-bottom: 0.5em;
+}
+.contacts-block p {
+    margin-bottom: 0.6em;
+}
+.wpcf7-list-item{
+	margin: 0;
+}
+.form-main{
+   /* box-shadow: 0 15px 15px rgba(9, 53, 103, .9);*/
+}
+/*.blur{
+	-webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+.sport-type-b{
+	opacity: 0.3;
+    background-image: linear-gradient(0.061turn, rgba(0, 0, 0, 1) 0%, rgba(255, 255, 255, 0.3) 100%);
+    border-color: transparent;
+}*/
+/*
+#our_directions .swiper .swiper-slide figure{
+	position: relative;
+}*/
+#our_directions .swiper .swiper-slide figcaption{
+	/*position: absolute;
+	left:50%;
+	top: 50%;
+	transform: translate(-50%, -50%);*/
+	/*background: rgba(210, 37, 58, 1);*/
+	background-color: var(--ast-global-color-0);
+	/*box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);*/
+	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(5px);
+	padding: 5px 10px;
+	min-width: 145px;
+	cursor: pointer;
+	margin-top: 15px;
+}
+.elementor-element.elementor-pagination-position-outside .swiper, .elementor-lightbox.elementor-pagination-position-outside .swiper {
+    padding-bottom: 40px !important;
+}
+/*
+#directions_slide img {
+  transition: transform 0.4s ease, box-shadow 0.3s ease;
+  transform-origin: center center;
+  display: block;
+}
+
+#directions_slide img:hover {
+  transform: scale(1.3);
+  z-index: 2;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+*/
+/* Разрешаем элементам выходить за пределы слайдера */
+/*#directions_slide,
+#directions_slide .swiper,
+#directions_slide .swiper-wrapper,
+#directions_slide .swiper-slide {
+  overflow: visible !important;
+}
+
+#directions_slide .swiper-slide img {
+  transition: transform 0.4s ease;
+  transform-origin: center center;
+}
+
+#directions_slide .swiper-slide:hover img {
+  transform: scale(1.3);
+  z-index: 10;
+  position: relative;
+}
+*/
+.hover-txt p {
+    margin-bottom: 0.7em;
+}
+.hover-txt ol, .hover-txt ul, .sizes-txt ol, .sizes-txt ul,.swiper-list ul,.swiper-list ol,.text-list ol,.text-list ul {
+    margin: 0 0 1em 1em;
+}
+.form-type .elementor-image-box-description,.form-type .elementor-heading-title {
+    min-height: 43px;
+}
+/*.path-widget .elementor-icon-box-title{
+    min-height: 42px;
+}*/
+#directions_slide .swiper-slide {
+  overflow: hidden; /* не вылезает за границы */
+  position: relative;
+}
+/* опускаем  caption вниз
+#directions_slide .swiper-slide-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+*/
+#directions_slide .swiper-slide img {
+  transition: transform 0.6s ease;
+  transform-origin: center center;
+  width: 100%;
+  height: auto;
+}
+
+#directions_slide .swiper-slide:hover img {
+  transform: scale(1.3);
+}
+
+.footer__right-description {
+    margin-bottom: 30px;
+}
+footer .widget h2.widget-title {
+    margin-bottom: 25px;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 25px;
+    text-transform: uppercase;
+}
+.footer__right-phone {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 28px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.footer__right-address, .footer__right-email {
+    font-size: 14px;
+    line-height: 22px;
+    font-style: unset;
+}
+address.footer__right-address {
+    margin: 0;
+}
+footer .widget_nav_menu li {
+    /*margin-bottom: 15px;*/
+	margin-bottom: 5px;
+}
+footer .widget_nav_menu li a:hover {
+    text-decoration: underline;
+}
+.agree {display:none!important}
+span[data-name="agree"] {
+    height: 0;
+}
+/*Calc*/
+.calc-container .size-hint {
+    display: none !important;
+}
+.calc-container input, .calc-container textarea {
+    border-radius: 2px !important;
+}
+.calc-container input,.calc-container select{
+    min-height: 47px;
+}
+.calc-container select {
+    max-width: 130px;
+}
+.calc-container .order-table tbody tr td:first-child input {
+    min-width: 160px;
+}
+/*Calc*/
+#floating-icon,#floating-icon-2 {
+  position: fixed; 
+  right: 70px;
+  top: 74%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 56px;
+  height: 56px;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none; /* временно отключаем клик, когда скрыта */
+}
+
+#floating-icon.show,#floating-icon-2.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+/*#floating-icon {  
+  position: absolute;
+  right: 20px; 
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 56px;
+  height: 56px;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.section-icon {
+}
+#floating-icon.show {
+  opacity: 1;
+}*/
+.my-swiper-carousel {
+	position: relative;
+}
+
+.my-swiper-carousel img {
+	width: 100%;
+	border-radius: 10px;
+	transition: transform .3s ease;
+}
+
+.my-swiper-carousel img:hover {
+	transform: scale(1.05);
+}
+
+.slide-title {
+	text-align: center;
+	font-size: 1.2em;
+	margin-top: 10px;
+}
+
+.my-swiper-carousel .buttons {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 10px;
+}
+
+.my-swiper-carousel .buttons .swiper-btn {
+	display: inline-block;
+	padding: 8px 16px;
+	background: #0073e6;
+	color: #fff;
+	border-radius: 6px;
+	text-decoration: none;
+	font-size: 14px;
+	transition: background .3s;
+}
+
+.my-swiper-carousel .buttons .swiper-btn:hover {
+	background: #005bb5;
+}
+.my-swiper-carousel .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+}
+/*.my-swiper-carousel h4 {
+    font-size: 1.25rem;
+    text-align: center;
+}*/
+.size-table table, .size-table td, .size-table th{
+	border: none;
+}
+.size-table table tr:nth-child(2n+3) {
+    background: #eee;
+}
+.size-table table tr:first-child {
+    background: #093567;
+    color: #fff;
+    font-weight: 700;
+}
+.size-table table tr td {
+    border-bottom: 1px solid #e5e5e5;
+}
+.size-table table tr td {
+    font-size: 17px;
+}
+figure.wp-block-table.is-style-stripes {
+    overflow-x: auto;
+}
+td.has-text-align-center {
+    text-align: center;
+}
+.partners-carousel .swiper-image-stretch .swiper-slide .swiper-slide-image { 
+	width: 100%;
+	height: 80px;
+	object-fit: contain;
+}
+.ast-builder-grid-row-4-rheavy .ast-builder-grid-row {
+    grid-template-columns: 225px 1fr 1fr 2fr;
+    grid-column-gap: 30px;
+}
+.our-works-slide .swiper-slide-image {
+    min-height: 350px;
+	max-height: 350px;
+    object-fit: cover;
+}
+
+.my-file {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* Видимая подложка кнопки */
+.my-file::before {
+  content: "Прикрепить файл";
+  background-image: url(https://ratelsport.ru/assets/wp-content/uploads/2025/12/clip-icon.png);
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  background-position: 15px center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f5f5f5;
+  border: 2px dashed #ccc;
+  border-radius: 6px;
+  padding: 0 25px 0 45px;
+  height: 50px;
+  box-sizing: border-box;
+  font-size: 15px;
+  color: #444;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.my-file:hover::before {
+  background-color: #fafafa;
+  border-color: var(--ast-global-color-1, #0073e6);
+  color: var(--ast-global-color-1, #0073e6);
+  box-shadow: 0 0 10px rgba(0, 115, 230, 0.1);
+}
+
+/* Растягиваем обертку Contact Form 7 на всю площадь кнопки */
+.my-file .wpcf7-form-control-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  display: block;
+  z-index: 5;
+}
+
+/* Прозрачный инпут строго поверх всей кнопки */
+.my-file .file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  cursor: pointer;
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0;
+}
+
+/* Блок вывода названия файла под кнопкой */
+.file-preview {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ast-global-color-1, #0073e6);
+  word-break: break-all;
+  font-weight: 500;
+}
+/*
+.my-file {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.my-file .wpcf7-form-control-wrap {
+  position: relative;
+  display: block;
+}
+
+.my-file .file-input {
+    position: absolute;
+    width: 100%;
+    height: 100% !important;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+    top: -52px;
+    padding: 25px !important;
+    margin: 0;
+}
+
+.my-file::before
+{
+    content: "Прикрепить файл";      
+    background-image: url(https://ratelsport.ru/assets/wp-content/uploads/2025/12/clip-icon.png);
+    background-size: 20px 20px;
+    background-repeat: no-repeat;
+    background-position: 5px center;
+	display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f5f5f5;
+  border: 2px dashed #ccc;
+  border-radius: 6px;
+  padding: 14px 25px;
+  font-size: 15px;
+  color: #444;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.my-file:hover::before {
+  background-color: #fafafa;
+  border-color: var(--ast-global-color-1);
+  color: var(--ast-global-color-1);
+  box-shadow: 0 0 10px rgba(0,115,230,0.1);
+}
+
+.my-file.file-selected::before {
+  content: attr(data-file-name);
+  color: var(--ast-global-color-1);
+  border-color: var(--ast-global-color-1);
+  background: #f0f8ff;
+}
+*/
+/*
+.my-file::before {
+  content: "📎 Прикрепить файл";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #f5f5f5;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 15px;
+  color: #444;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1;
+}*/
+/*.my-file .file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}*/
+
+.rotating-element {
+    background-color: transparent; 
+    /*transition: transform 100ms ease-out; 
+    transform: rotateZ(var(--rotateZ));*/
+    pointer-events: auto; /* Вернуть обработку событий для самого элемента, если он интерактивен */
+	
+	/* Обязательно: transform-origin можно задать по центру или другому углу */
+    transform-origin: center;
+    /* Используем CSS-переменную для плавного вращения */
+    transform: rotate(var(--rotateZ, 0deg));
+    /* Доп. плавность (опционально) */
+    transition: transform 0.05s ease-out; /* короткий transition для сглаживания "рывков" */
+    /* Для GPU-ускорения */
+    will-change: transform;
+}
+.regulation-list ul {
+    margin: 0 0 1.5em 1em;
+	list-style-type: none;
+}
+.regulation-list ul li::before {
+  content: "•"; /* Или \\2022; для точки */
+  color: var(--e-global-color-astglobalcolor1);
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em; /* Для выравнивания */
+}
+.regulation-list.red ul li::before {
+  color: var(--e-global-color-astglobalcolor0);
+}
+.regulation-list.fs20 ul li::before {
+  font-size:20px;
+}
+.lh ul li {
+    line-height: 1.7;
+}
+/* Растягиваем элементы списка на 100% ширины */
+.custom-price-list .elementor-icon-list-item {
+    width: 100%;
+}
+
+/* Превращаем текстовый контейнер во Flex-контейнер */
+.custom-price-list .elementor-icon-list-text {
+    display: flex;
+    align-items: center; /* Выравниваем по центру относительно иконки */
+    width: 100%;
+}
+
+/* Настраиваем тянущуюся линию */
+.custom-price-list .item-line {
+    flex-grow: 1; /* Заставляет линию занимать всё свободное пространство */
+    border-bottom: 1px solid #d1d1d1; /* Цвет и толщина линии (как на скрине) */
+    margin: 0 15px; /* Отступы линии от текста и от цены */
+    position: relative;
+    top: -2px; /* Чуть приподнимаем линию для визуального баланса */
+}
+
+/* Цена: защищаем от переноса на новую строку */
+.custom-price-list .item-price {
+    white-space: nowrap;
+}
+@media (max-width: 1167px) {
+.partner-steps{
+	background-image: none!important;
+	background-position: 0px 0px;
+}
+}
+@media (min-width: 1025px) {
+.header-contacts.tel{
+	/*margin-bottom: 5px;*/
+}
+    /*.main-bg {
+    background-position: 50px 0 !important;
+}
+	.main-bg.hokkey {
+    background-position: -40px 0 !important;
+}*/
+.directions {
+    transition: background .4s ease-out;
+}
+.directions:hover {
+    /*background: linear-gradient(45deg, #fff1eb, #ace0f9);
+	background: linear-gradient(45deg, #6a85b6, #bac8e0);*/
+	background: linear-gradient(45deg, #c3cfe2, #f5f5f5);
+}
+
+.site-below-footer-wrap[data-section="section-below-footer-builder"] .ast-builder-grid-row{
+	grid-template-columns: minmax(240px, auto) minmax(400px, auto) 1fr;
+}
+}
+@media (max-width: 1024px) {
+.header-contacts a
+ {
+    font-size: 15px;
+    font-weight: 700;
+}
+    .elementor-540 .elementor-element.elementor-element-99216ef:not(.elementor-motion-effects-element-type-background), .elementor-540 .elementor-element.elementor-element-99216ef > .elementor-motion-effects-container > .elementor-motion-effects-layer,.elementor-3351 .elementor-element.elementor-element-a506bfc:not(.elementor-motion-effects-element-type-background) {
+        background: none !important;
+    }
+}
+@media (max-width: 1024px) {
+.main-bg::before {
+    background-color: #2E1A47;
+    --background-overlay: '';
+	--overlay-opacity: 0.5;
+}
+.main-bg h1,.main-bg p.elementor-heading-title{
+	color: #fff !important;	
+}
+.sub-header .elementor-heading-title span {    
+    /*text-shadow: 2px 0px 1px #f9f9f9;*/
+    font-family: 'Russo One', sans-serif;
+	background-color: #fff;
+    padding: 1px 6px;
+    border-radius: 6px;
+	margin-right: 5px;
+}
+/*.elementor-540 .elementor-element.elementor-element-fd3e5c5,.main-bg{
+	background-position: -100px 0 !important;
+}
+	.main-bg.basket{
+	background-position: -70px 0 !important;
+}
+	*/
+}
+@media (max-width: 821px) {
+/*.elementor-540 .elementor-element.elementor-element-fd3e5c5,.main-bg{
+	background-position: -270px 0 !important;
+}*/
+.header-contacts a {
+    color: #000000;
+	font-size: 20px;
+    font-weight: 600;
+}
+}
+@media (max-width: 640px) {
+.header-contacts.tel{
+	margin-bottom: 0;
+}
+.header-contacts {
+    line-height: 1.5;
+}
+.elementor-widget-icon-box.elementor-mobile-position-top.ref-icon .elementor-icon-box-wrapper {
+    flex-direction: row;
+    gap: 10px;
+}
+.header-contacts a {
+    color: #000000;
+	font-size: 20px;
+    font-weight: 600;
+}
+@media (max-width:550px){
+#floating-icon,#floating-icon-2 {
+  right: 10px;
+	top: 77%;
+}
+	.elementor-widget-image-box.markup-img .elementor-image-box-wrapper {
+    display: flex;
+    align-items: center;
+	gap: 15px;
+}
+.main-bg::before {
+    background-color: #2E1A47;
+    --background-overlay: '';
+	--overlay-opacity: 0.5;
+}
+.main-bg h1,.main-bg p.elementor-heading-title{
+	color: #fff !important;	
+}
+
+/*.ast-primary-header.ast-builder-grid-row-mobile-layout-default .ast-builder-grid-row {
+    grid-template-columns: 1fr 1fr 53px;
+}*/
+.header-contacts a {
+	font-size: 16px;
+}
+	/*.main-text{
+background: rgba(255, 255, 255, 0.2);
+border-radius: 15px !important;
+box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+backdrop-filter: blur(2px);
+-webkit-backdrop-filter: blur(2px);
+border: 1px solid rgba(255, 255, 255, 0.3);
+	}
+	.main-text .elementor-heading-title{
+	text-shadow: 3px 1px 4px #999999;
+	}*/
+/*.main-bg:before{
+	background-color: var(--e-global-color-2bc2a9f5);
+	--background-overlay: '';
+	--overlay-opacity: 0.4;
+}*/
+.elementor-540 .elementor-element.elementor-element-fd3e5c5,.main-bg,.main-bg.basket {
+        /*background-position: -260px 0 !important;*/
+	/*background-position: -488px 0 !important;*//*стоял до*/
+	  /*background-position: -900px 0 !important;*/
+    }
+.main-bg.hokkey {
+	/*background-position: -615px 0 !important;*/
+	/*background-position: -900px 0 !important;*/
+    }
+.size-table table tr td {
+    font-size: 14px;
+}
+	.size-table table tr:first-child td{
+		font-size: 12px;
+	}
+.our-works-slide .swiper-slide-image {
+    min-height: 450px;
+}
+.my-file {
+  max-width: 100%;
+}
+}
+@media (max-width: 395px) {
+   .header-contacts a {
+        font-size: 14px;
+   }
+}
+
+@media (max-width: 376px) {
+   .header-contacts a {
+        font-size: 14px;
+   }
+	.ast-builder-grid-row {
+    	grid-column-gap: 10px;
+	}
+	.ast-logo-title-inline .site-logo-img {
+		padding-right: 10px;
+	}
+	header .custom-logo-link img {
+		max-width: 100px;
+		width: 100px;
+	}
+}
+#map-wrap iframe {
+    height: 250px;
+}
+.btn.contact-page {
+    margin: 5px 0;
+    display: inline-block;
+}
+a.esc-button:hover {
+    cursor: pointer;
+}
+#calc-form-accept {
+    width: 14px;
+    height: 14px;
+}
+.calc-accept-wrap {
+	margin-top: 10px;
+    font-size: 12px;
+    color: #666;
+    display: flex;
+    align-items: center;
+}
+#custom_html-8 .textwidget.custom-html-widget {
+    line-height: 1.2;
+}
