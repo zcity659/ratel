@@ -1,0 +1,230 @@
+/* ======================================================
+   BASE STRUCTURE
+   ====================================================== */
+.my-swiper-carousel {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Swiper Wrapper */
+.my-swiper-carousel .swiper-wrapper {
+  display: flex;
+  align-items: stretch;
+}
+
+.my-swiper-carousel .swiper-slide {
+  flex: 0 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  overflow: visible;
+  padding: 0;
+}
+
+/* ======================================================
+   SLIDE CONTENT
+   ====================================================== */
+.esc-slide-inner {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Image */
+.esc-slide-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  z-index: 1;
+  position: relative;
+}
+
+/* ======================================================
+   VIDEO SUPPORT
+   ====================================================== */
+.esc-slide-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  position: relative;
+  transition: opacity 0.4s ease;
+}
+
+.esc-video-poster,
+.esc-video-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  transition: opacity 0.3s ease;
+}
+
+/* При замене постера на видео */
+[data-video-loaded="true"] .esc-video-poster {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Видео-плейсхолдер */
+.esc-video-placeholder {
+  min-height: 200px;
+  background: #111;
+}
+
+/* ======================================================
+   OVERLAY
+   ====================================================== */
+.esc-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.esc-overlay.always {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* hover effect */
+.esc-slide-inner:hover .esc-overlay {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* overlay text */
+.esc-overlay-inner {
+  color: #fff;
+  text-align: center;
+  font-size: 1rem;
+  z-index: 3;
+  padding: 10px 15px;
+}
+
+/* position variants */
+.esc-overlay.pos-top { align-items: flex-start; }
+.esc-overlay.pos-bottom { align-items: flex-end; }
+.esc-overlay.align-left { justify-content: flex-start; text-align: left; }
+.esc-overlay.align-right { justify-content: flex-end; text-align: right; }
+
+/* ======================================================
+   TITLE & BUTTONS
+   ====================================================== */
+.esc-slide-title {
+  margin: 12px 0 0;
+  text-align: center;
+}
+.esc-slide-description {
+    font-weight: 600;
+    text-align: center;
+}
+.esc-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.esc-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+/* Динамические цвета (через JS data-атрибуты) */
+.my-swiper-carousel[data-btn1-bg] .esc-button-1 {
+  background: attr(data-btn1-bg color, color);
+  color: attr(data-btn1-color color, color);
+}
+
+.my-swiper-carousel[data-btn2-bg] .esc-button-2 {
+  background: attr(data-btn2-bg color, color);
+  color: attr(data-btn2-color color, color);
+}
+
+/* fallback — чтобы было хотя бы базовое отображение */
+.esc-button-1 { background: #0073e6; color: #fff;line-height: 25px;font-size: 16px; }
+.esc-button-2 { background: #333; color: #fff;line-height: 25px;font-size: 16px; }
+
+.esc-button-1:hover { background: #005bb5; color: #fff; cursor: pointer; }
+.esc-button-2:hover { background: #111; color: #fff; cursor: pointer; }
+
+/* ======================================================
+   NAVIGATION
+   ====================================================== */
+.my-swiper-carousel .swiper-button-next,
+.my-swiper-carousel .swiper-button-prev {
+  color: #222;
+  z-index: 30;
+}
+
+.my-swiper-carousel .swiper-pagination-bullet {
+  opacity: 0.6;
+}
+
+.my-swiper-carousel .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+/* ======================================================
+   RESPONSIVE
+   ====================================================== */
+@media (max-width: 767px) {
+  .esc-buttons {
+    gap: 6px;
+  }
+  .esc-button {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+
+.esc-video-play-btn:hover {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Размеры кнопки для разных экранов */
+
+@media (max-width: 767px) {
+  .esc-video-play-btn {
+    font-size: 70px !important;
+  }
+}
+@media (max-width: 480px) {
+  .esc-video-play-btn {
+    font-size: 60px !important;
+  }
+}
+/*Lazy Load Width and Height*/
+.my-swiper-carousel .esc-slide-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #f4f4f4;
+    overflow: hidden;
+}
+
+.my-swiper-carousel .esc-slide-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
